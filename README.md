@@ -34,12 +34,30 @@ A standalone app for Windows, Apple Silicon Mac and Intel Mac; run it alongside 
 >
 > 许可证政策变更与后续 AI 维护说明见 [LICENSE_POLICY_CHANGE.md](LICENSE_POLICY_CHANGE.md)。 / See [LICENSE_POLICY_CHANGE.md](LICENSE_POLICY_CHANGE.md) for the policy record and future AI maintenance instructions.
 
-## 3. 最新版本下载与说明书 / Latest downloads and manuals
+## 3. 最新版本下载与安装说明 / Latest downloads and installation
 
-1.0.6 的公开成品正在准备，完成后将在本仓库发布。
-Public downloads for 1.0.6 are being prepared and will be published in this repository.
+**1.0.6 · 2026-12-04 · 首个公开 GitHub Release / First public GitHub Release**
 
-[中文安装及使用说明](docs/使用说明.txt) · [构建说明 / Build instructions](docs/BUILD.md)
+**[下载最新版 / Download latest](https://github.com/Ziqing-Gu/QingTapTempo/releases/latest)**
+
+| 系统 / Platform | 软件格式 / App format | 下载文件 / Download |
+| --- | --- | --- |
+| Windows / .NET Framework 4.8+ | 独立程序 / Standalone EXE | [QingTapTempo-1.0.6-Windows.exe](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Windows.exe) |
+| Apple Silicon Mac / M 系列 | 原生 App，DMG 拖入安装 / Native app in DMG | [QingTapTempo-1.0.6-macOS-arm64.dmg](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-macOS-arm64.dmg) |
+| Intel Mac / x86_64 | 原生 App，DMG 拖入安装 / Native app in DMG | [QingTapTempo-1.0.6-macOS-x86_64.dmg](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-macOS-x86_64.dmg) |
+| 安装与使用说明（中文） / Chinese installation and usage | TXT | [中文安装与使用说明](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Guide-ZH.txt) |
+
+Windows 双击 EXE。Mac 需要 macOS 13 或更新版本，根据芯片只下载一个 DMG，打开后把 App 拖入 Applications；首次打开方式请看中文 TXT。Mac 采用本地完整性签名，尚未进行 Apple 公证。
+
+On Windows, run the EXE. On macOS 13 or later, choose one DMG matching your processor and drag the app into Applications. The Mac apps are ad-hoc signed and not notarized; first-launch instructions are in the Chinese TXT.
+
+GitHub 自动生成的 **Source code (zip) / Source code (tar.gz)** 是源码，不是可直接运行或安装的程序。 / GitHub's automatic source archives are source code, not installable applications.
+
+验证：Windows 910 项通过；两种 Mac 架构各 843 项通过，均为 0 失败。复用已验证的 Windows 与 Intel 程序；Intel 包仅更新公开许可和说明，程序机器码保持一致。Mac 接收者实际声卡及下载后的首次打开流程尚未实测。
+
+Validation: Windows passed 910 checks; each Mac architecture passed 843, with zero failures. Previously validated Windows and Intel program code is reused; the Intel package only updates public documentation and license files, with unchanged machine code. Recipient Mac hardware and the first launch after downloading have not been tested.
+
+[开发构建说明 / Build instructions](docs/BUILD.md)
 
 ## 4. 逐版本更新记录 / Version history
 
@@ -102,5 +120,7 @@ Initial Windows version: keyboard and mouse tapping, BPM and variation range, a 
 
 ## 5. 历史版本下载 / Previous release downloads
 
-1.0.6 为首个公开版本。此前版本的记录用于说明开发历史，旧音色及旧程序未纳入本公开仓库。
-Version 1.0.6 is the first public version. Earlier entries document development history; previous sound banks and binaries are not included in this public repository.
+[所有公开版本 / All public releases](https://github.com/Ziqing-Gu/QingTapTempo/releases)
+
+1.0.6 为首个公开版本；此前的版本记录说明开发历史，旧音色及旧程序未纳入公开仓库。
+Version 1.0.6 is the first public release. Earlier entries document development history; previous sound banks and binaries are not included.
