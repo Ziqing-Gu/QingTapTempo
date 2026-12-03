@@ -5,8 +5,11 @@
 - 六个电子鼓声改为本项目从零合成，不使用第三方录音。
 - 原声鼓改用用户工作室自录的 CHUAN Drum 2.0，通过 Kontakt 的已保存预设导出完整混合声音，保留内部麦克风及处理设置。
 - 替换全部 17 个内嵌音色并重新平衡四种模式的播放电平。四种节奏型、1–12 拍和奇数拍分组保持不变。
+- 首次公开完整源码与新版成品，采用 Qing Audio 非商业源码共享许可证；早期音色及程序未纳入公开仓库。
 
 Replaces all 17 embedded sounds with six original synthesized electronic drums and eleven renders of the owner's saved CHUAN Drum 2.0 Kontakt preset. Retains the preset microphone mix and processing, rebalances groove levels, and preserves all existing rhythms and meter groups.
+
+First public source and binary distribution under the Qing Audio Non-Commercial Source-Share License. Earlier sound banks and binaries are excluded from the public repository.
 
 ### 1.0.5 Stable — 2026-11-05
 
