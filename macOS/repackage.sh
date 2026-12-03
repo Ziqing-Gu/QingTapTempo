@@ -1,0 +1,42 @@
+#!/bin/bash
+set -euo pipefail
+# Documentation-only packaging: reuse an already built and tested application.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ARCH="$1"
+ORIGINAL="$2"
+OUT="$3"
+VERSION=1.0.6
+mkdir -p "$OUT/mount" "$OUT/content" "$OUT/checks"
+hdiutil verify "$ORIGINAL"
+hdiutil attach "$ORIGINAL" -readonly -nobrowse -mountpoint "$OUT/mount"
+trap 'hdiutil detach "$OUT/mount" >/dev/null 2>&1 || true' EXIT
+APP="$OUT/content/拍速节拍器.app"
+ditto "$OUT/mount/拍速节拍器.app" "$APP"
+hdiutil detach "$OUT/mount"
+trap - EXIT
+EXE="$APP/Contents/MacOS/QingTapTempo"
+test "$(lipo -archs "$EXE")" = "$ARCH"
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")" = "$VERSION"
+codesign --verify --deep --strict "$APP"
+otool -s __TEXT __text "$EXE" | tail -n +3 | shasum -a 256 > "$OUT/checks/code-before.sha256"
+cp "$ROOT/docs/使用说明.txt" "$APP/Contents/Resources/使用说明.txt"
+cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$APP/Contents/Resources/"
+/usr/libexec/PlistBuddy -c 'Set :NSHumanReadableCopyright Copyright © 2026 Qing Audio / Ziqing Gu.' "$APP/Contents/Info.plist"
+cp "$ROOT/docs/使用说明.txt" "$OUT/content/使用说明.txt"
+ln -s /Applications "$OUT/content/Applications"
+codesign --force --sign - --timestamp=none "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
+otool -s __TEXT __text "$EXE" | tail -n +3 | shasum -a 256 > "$OUT/checks/code-after.sha256"
+cmp "$OUT/checks/code-before.sha256" "$OUT/checks/code-after.sha256"
+cmp "$ROOT/docs/使用说明.txt" "$APP/Contents/Resources/使用说明.txt"
+cmp "$ROOT/docs/使用说明.txt" "$OUT/content/使用说明.txt"
+shasum -a 256 "$ROOT/docs/使用说明.txt" > "$OUT/checks/guide.sha256"
+cmp "$ROOT/LICENSE" "$APP/Contents/Resources/LICENSE"
+cmp "$ROOT/THIRD_PARTY_NOTICES.md" "$APP/Contents/Resources/THIRD_PARTY_NOTICES.md"
+shasum -a 256 "$APP"/Contents/Resources/Assets/*.wav > "$OUT/checks/samples.sha256"
+hdiutil create -volname "拍速节拍器 $VERSION" -srcfolder "$OUT/content" -ov -format UDZO "$OUT/QingTapTempo-$VERSION-macOS-$ARCH.dmg"
+hdiutil verify "$OUT/QingTapTempo-$VERSION-macOS-$ARCH.dmg"
+shasum -a 256 "$OUT/QingTapTempo-$VERSION-macOS-$ARCH.dmg" > "$OUT/checks/dmg.sha256"
+file "$EXE" > "$OUT/checks/architecture.txt"
+codesign -dv --verbose=4 "$APP" 2> "$OUT/checks/signature.txt"
+echo 'PASS: reused native binary; machine code unchanged; guide and package verified'
