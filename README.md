@@ -45,11 +45,27 @@ A standalone app for Windows, Apple Silicon Mac and Intel Mac; run it alongside 
 | Windows / .NET Framework 4.8+ | 独立程序 / Standalone EXE | [QingTapTempo-1.0.6-Windows.exe](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Windows.exe) |
 | Apple Silicon Mac / M 系列 | 原生 App，DMG 拖入安装 / Native app in DMG | [QingTapTempo-1.0.6-macOS-arm64.dmg](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-macOS-arm64.dmg) |
 | Intel Mac / x86_64 | 原生 App，DMG 拖入安装 / Native app in DMG | [QingTapTempo-1.0.6-macOS-x86_64.dmg](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-macOS-x86_64.dmg) |
-| 安装与使用说明（中文） / Chinese installation and usage | TXT | [中文安装与使用说明](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Guide-ZH.txt) |
+| 安装说明（中文版） | TXT | [下载中文安装说明](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Guide-ZH.txt) |
+| Installation Guide (English) | TXT | [Download the English installation guide](https://github.com/Ziqing-Gu/QingTapTempo/releases/download/v1.0.6/QingTapTempo-1.0.6-Guide-EN.txt) |
 
-Windows 双击 EXE。Mac 需要 macOS 13 或更新版本，根据芯片只下载一个 DMG，打开后把 App 拖入 Applications；首次打开方式请看中文 TXT。Mac 采用本地完整性签名，尚未进行 Apple 公证。
+本地交付目录 / Local distribution layout:
 
-On Windows, run the EXE. On macOS 13 or later, choose one DMG matching your processor and drag the app into Applications. The Mac apps are ad-hoc signed and not notarized; first-launch instructions are in the Chinese TXT.
+```text
+拍速节拍器 1.0.6/
+├─ 拍速节拍器 1.0.6 安装说明（中文版）.txt
+├─ Qing Tap Tempo 1.0.6 Installation Guide (English).txt
+├─ Win/
+│  └─ QingTapTempo-1.0.6-Windows.exe
+└─ Mac/
+   ├─ QingTapTempo-1.0.6-macOS-arm64.dmg
+   └─ QingTapTempo-1.0.6-macOS-x86_64.dmg
+```
+
+共五个文件。中英文安装说明分别提供，不另附完整说明书。 / Five files, with separate Chinese and English installation guides; no separate full user manual.
+
+Windows 双击 EXE。Mac 需要 macOS 13 或更新版本，根据芯片只下载一个 DMG，打开后把 App 拖入 Applications；首次打开方式请看对应语言的安装 TXT。Mac 采用本地完整性签名，尚未进行 Apple 公证。
+
+On Windows, run the EXE. On macOS 13 or later, choose one DMG matching your processor and drag the app into Applications. The Mac apps are ad-hoc signed and not notarized; first-launch instructions are in the separate Chinese and English installation guides.
 
 GitHub 自动生成的 **Source code (zip) / Source code (tar.gz)** 是源码，不是可直接运行或安装的程序。 / GitHub's automatic source archives are source code, not installable applications.
 
@@ -71,6 +87,10 @@ Validation: Windows passed 910 checks; each Mac architecture passed 843, with ze
 Replaces all 17 embedded sounds with six original synthesized electronic drums and eleven renders of the owner's saved CHUAN Drum 2.0 Kontakt preset. Retains the preset microphone mix and processing, rebalances groove levels, and preserves all existing rhythms and meter groups.
 
 First public source and binary distribution under the Qing Audio Non-Commercial Source-Share License. Earlier sound banks and binaries are excluded from the public repository.
+
+交付整理：按 Win/Mac 分类成品，补齐独立中英文安装说明；三个程序文件及其版本保持一致。
+
+Distribution correction: groups the apps into Win/Mac folders and provides separate Chinese and English installation guides. All three program files and their version remain unchanged.
 
 ### 1.0.5 Stable — 2026-11-05
 

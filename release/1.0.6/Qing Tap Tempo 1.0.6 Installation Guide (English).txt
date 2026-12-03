@@ -1,0 +1,70 @@
+Qing Tap Tempo 1.0.6 | Installation Guide (English)
+Qing Audio / Ziqing Gu
+Release date: 2026-12-04
+
+1. Application, files and license
+
+Qing Tap Tempo is a standalone tap-tempo and metronome app. Run it alongside your DAW; it is not a VST3/AU plug-in and does not go in a DAW plug-in folder. All drum sounds are bundled. Kontakt, Python and external samples are not required.
+
+Distribution layout:
+Win\QingTapTempo-1.0.6-Windows.exe
+Mac\QingTapTempo-1.0.6-macOS-arm64.dmg
+Mac\QingTapTempo-1.0.6-macOS-x86_64.dmg
+Separate Chinese and English installation guides are in the outer folder. Choose one app for your operating system and processor; you do not need to install all three. No separate full user manual is provided.
+
+Windows: .NET Framework 4.8 or later is required. The app has been tested on 64-bit Windows.
+Mac: macOS 13 Ventura or later is required. Choose arm64 for Apple Silicon (M-series) or x86_64 for Intel. Use Apple menu > About This Mac to identify your chip or processor.
+
+Official source: https://github.com/Ziqing-Gu/QingTapTempo
+Source tag corresponding to the program: v1.0.6
+Official downloads: https://github.com/Ziqing-Gu/QingTapTempo/releases/tag/v1.0.6
+Full license: https://github.com/Ziqing-Gu/QingTapTempo/blob/v1.0.6/LICENSE
+
+This distribution folder contains compiled apps and installation guides. Complete source is available at the repository above. The project uses the Qing Audio Non-Commercial Source-Share License 1.0 and is not OSI-approved open-source software. Commercial use is prohibited. Distribution of original, binary or modified copies requires the complete corresponding source at no charge, retained authorship/copyright/license/source notices, identification of the modifier, date and changes, and the same license for the entire modified work. Commercial permission requires a separate written agreement.
+
+2. Install or update on Windows
+
+1. Quit any running copy of Qing Tap Tempo. This is a standalone app: you do not need to close your DAW or rescan plug-ins for it.
+2. Open Win and copy QingTapTempo-1.0.6-Windows.exe to a permanent application folder. The EXE is the application itself, not an installer; there is no installation wizard.
+3. Double-click the EXE. If Windows reports a missing .NET Framework 4.8, obtain it through Windows Update or Microsoft's official installer. Do not download individual DLLs from unknown sources.
+4. When upgrading, keep the existing application directory and launch filename. Quit the old app, then replace that same file with the new EXE. If the installed file is named QingTapTempo.exe, copy the new file to that directory using that filename. Avoid leaving the new file in a temporary folder while continuing to launch an old copy.
+5. Authorize access if Windows requires administrator permission for the destination. If the file is in use, close Qing Tap Tempo before copying. Do not delete other applications, projects or user files.
+6. Launch the app and check that v1.0.6 appears at the top of the window. Space taps; Enter toggles playback; Esc stops; Ctrl+R resets the tap measurement.
+
+3. Install or update on Mac
+
+1. For Apple Silicon, select Mac/QingTapTempo-1.0.6-macOS-arm64.dmg. For Intel, select Mac/QingTapTempo-1.0.6-macOS-x86_64.dmg. These are two architectures of the same app; install only the matching one.
+2. Quit any running copy of the app. Double-click the selected DMG and wait for the disk image to open.
+3. Drag “拍速节拍器.app” to the Applications icon in the disk-image window and wait for copying to finish. Enter administrator credentials if macOS requests them.
+4. For an update, confirm you are replacing the same “拍速节拍器.app”, then choose Replace. Do not alternate between two installed versions.
+5. In Finder > Applications, open “拍速节拍器”. Do not keep running it from the DMG or use Show Package Contents to launch an internal executable.
+6. Once copying finishes, eject the disk image from Finder's sidebar. Launch from Applications in future and check that v1.0.6 appears at the top. No DAW scan is required.
+
+4. First launch and Mac security messages
+
+The Mac apps have ad-hoc signatures for local integrity checks. They are not Developer ID signed or notarized by Apple, so Gatekeeper may block the first launch after downloading.
+
+For a developer-verification or Apple malware-check warning, first confirm the file came from the official release above and has not been altered. After attempting to open it, go to System Settings > Privacy & Security, find the app's entry, choose Open Anyway, and confirm Open. Subsequent launches normally work by double-clicking.
+
+If Open Anyway is missing, try launching once more before checking settings. A school- or organization-managed Mac may require an administrator. If the message says the app will damage your computer, contains malware or is damaged, stop, download the official file again and report the exact message to the author. Do not disable system-wide security or remove quarantine from unknown files.
+
+Apple's official guidance: https://support.apple.com/en-us/102445
+
+If the file came from the official Release, its SHA-256 matches the release page, and the issue is only download quarantine/developer verification, you may run this command in Terminal for this specific app after copying it to Applications:
+xattr -dr com.apple.quarantine "/Applications/拍速节拍器.app"
+Then reopen the app. This removes only that app's download-quarantine attribute; it does not sign or notarize the app or disable system-wide Gatekeeper. Do not use it for unknown files, a hash mismatch, or malware/“will damage your computer” warnings. For managed devices or permission errors, contact the administrator rather than adding sudo or broadening the target directory.
+
+5. Quick operation
+
+1. Bring the app to the foreground. Tap and release Space once per beat at the speed you want to sing, or click the green “打拍” (Tap) button. At least four taps are needed for the range; eight to sixteen consecutive taps are recommended.
+2. The left panel shows estimated BPM; the right shows variation in your tapping, not necessarily tempo changes in the song. After a pause longer than four seconds, tapping starts a new measurement.
+3. Select “经典节拍音” (Click), “电子” 01/02 (Electronic) or “原声” 01/02 (Acoustic). Click “播放节拍器” (Play metronome); click again or press Esc to stop. Enter also toggles playback.
+4. Set a manual tempo between 20 and 300 BPM if needed. “自动跟随打拍速度” (Follow tapped tempo) lets playback follow new taps; uncheck it to lock the tempo. Start with low app and system volume, then raise it gradually.
+5. Choose any bar length from 1 to 12 beats. Five beats use 3+2, seven use 4+3, nine use 3+3+3 and eleven use 4+4+3. Drum grooves loop over two bars. “分组重音” (Group accents) emphasizes bar and group starts.
+6. On Mac, Command+R resets tapping and Command+Q quits; on Windows, use Ctrl+R to reset. Space works only while the app is in the foreground. The interface is primarily Chinese; English explanations of the main labels are given above.
+
+6. No sound or startup problems
+
+Check that playback is active and neither the app nor the system is muted. Select the intended speakers, headphones or audio interface in system sound settings. If sound stops after switching devices, stop and restart playback; quit and reopen the app if necessary. Microphone, screen-recording and accessibility permissions are not required, and no account login is needed. Enlarge the window or scroll down if content is not fully visible.
+
+Windows and both Mac architectures have passed their respective automated checks. Actual audio interfaces and first-download security prompts can vary between computers. Report problems through the repository's Issues page, including your OS version, processor/chip, audio-interface model and exact error text. Do not install unknown drivers.

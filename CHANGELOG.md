@@ -11,6 +11,10 @@ Replaces all 17 embedded sounds with six original synthesized electronic drums a
 
 First public source and binary distribution under the Qing Audio Non-Commercial Source-Share License. Earlier sound banks and binaries are excluded from the public repository.
 
+交付整理：按 Win/Mac 分类成品，补齐独立中英文安装说明；三个程序文件及其版本保持一致。
+
+Distribution correction: groups the apps into Win/Mac folders and provides separate Chinese and English installation guides. All three program files and their version remain unchanged.
+
 ### 1.0.5 Stable — 2026-11-05
 
 - 按用户给定的口令重新编排四种鼓组：5 拍为 3+2，7 拍为 4+3，9 拍为 3+3+3，11 拍为 4+4+3。

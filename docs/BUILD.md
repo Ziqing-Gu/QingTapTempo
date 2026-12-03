@@ -27,4 +27,6 @@ bash macOS/build.sh x86_64 /tmp/taptempo-x86_64
 
 Actions 只手动触发所需 Mac 架构，不重复云端构建 Windows。每个任务限制 8 分钟；不要在未确认剩余免费额度时重跑或开启付费。
 
-内部诊断、截图和测试记录不放进用户桌面交付文件夹。最终交付为一个 Windows EXE、两个架构各自的 Mac DMG，以及一份中文 TXT 说明。
+内部诊断、截图和测试记录不放进用户桌面交付文件夹。最终交付共五个文件：`Win/` 放一个 Windows EXE，`Mac/` 放两个架构各自的 Mac DMG；外层分别放中文和英文安装 TXT，不另写完整说明书。
+
+The user package contains five files: one Windows EXE in `Win/`, two architecture-specific Mac DMGs in `Mac/`, and separate Chinese and English installation guides in the outer folder. No separate full manual is supplied. This directory/documentation correction reuses the validated program files; it does not require rebuilding, reinstalling, changing the product version or creating a new source backup.
